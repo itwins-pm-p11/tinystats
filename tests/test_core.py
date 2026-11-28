@@ -25,3 +25,14 @@ def test_stdev_population():
 def test_empty():
     with pytest.raises(ValueError):
         mean([])
+
+
+@pytest.mark.parametrize("func", [mean, median, variance, stdev])
+def test_empty_raises_clear_value_error(func):
+    with pytest.raises(ValueError, match="empty data"):
+        func([])
+
+
+def test_variance_not_enough_data_message():
+    with pytest.raises(ValueError, match=r"ddof=1 requires more than 1 data points, got 1"):
+        variance([5])
