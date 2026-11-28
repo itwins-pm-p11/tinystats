@@ -20,8 +20,13 @@ def median(xs):
 
 def variance(xs, ddof=1):
     xs = list(xs)
+    if not xs:
+        raise ValueError("variance requires at least one data point, got empty data")
     if len(xs) <= ddof:
-        raise ValueError("not enough data")
+        raise ValueError(
+            f"variance with ddof={ddof} requires more than {ddof} data points, "
+            f"got {len(xs)}"
+        )
     m = mean(xs)
     return sum((x - m) ** 2 for x in xs) / (len(xs) - ddof)
 
