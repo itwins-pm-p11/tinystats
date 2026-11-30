@@ -14,6 +14,10 @@ def test_median_even():
     assert median([4, 1, 3, 2]) == 2.5
 
 
+def test_median_single():
+    assert median([7]) == 7
+
+
 def test_variance():
     assert variance([2, 4, 4, 4, 5, 5, 7, 9]) == pytest.approx(4.571428571)
 
